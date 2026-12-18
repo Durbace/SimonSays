@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { GameService } from '../core/game.service';
-import { PreferencesService } from '../core/preferences.service';
+import { GameService } from '../../core/game.service';
+import { PreferencesService } from '../../core/preferences.service';
 import { DecimalPipe } from '@angular/common';
 @Component({
   selector: 'app-game-over',

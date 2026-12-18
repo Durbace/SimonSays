@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
-import { GameService } from '../core/game.service';
-import { PreferencesService } from '../core/preferences.service';
+import { GameService } from '../../core/game.service';
+import { PreferencesService } from '../../core/preferences.service';
 import { DecimalPipe } from '@angular/common';
-import { GameBoard } from '../shared/game-board';
+import { GameBoard } from '../../shared/game-board/game-board';
 @Component({
   selector: 'app-game',
   imports: [DecimalPipe, GameBoard],

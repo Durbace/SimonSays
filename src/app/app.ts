@@ -2,11 +2,11 @@
 import { GameService } from './core/game.service';
 import { AudioService } from './core/audio.service';
 import { PreferencesService } from './core/preferences.service';
-import { Navigation } from './shared/navigation';
-import { Home } from './pages/home';
-import { Game } from './pages/game';
-import { GameOver } from './pages/game-over';
-import { Settings } from './pages/settings';
+import { Navigation } from './shared/navigation/navigation';
+import { Home } from './pages/home/home';
+import { Game } from './pages/game/game';
+import { GameOver } from './pages/game-over/game-over';
+import { Settings } from './pages/settings/settings';
 
 @Component({
   selector: 'app-root',

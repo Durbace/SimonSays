@@ -1,54 +1,68 @@
 <main
   class="game-stage flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col items-center justify-between gap-gutter-lg"
 >
-  <!-- Top HUD: Level, Score, Personal Best + Controls -->
+  <!-- Scoreboard -->
   <section
-    aria-label="Game telemetry and controls"
-    class="w-full grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md"
+    aria-label="Scoreboard"
+    class="w-full max-w-2xl grid grid-cols-3 gap-3 lg:gap-4 text-center"
   >
-    <!-- Metrics -->
-    <div class="md:col-span-8 grid grid-cols-3 gap-gutter-md">
-      <article
-        class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs"
+    <article
+      class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant px-2 flex flex-col gap-gutter-xs"
+    >
+      <span
+        class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        >Level</span
       >
-        <span
-          class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant"
-          >Level</span
-        >
-        <span id="hud-level" class="font-mono text-mono-lg tabular-nums text-neon-cyan">{{
-          game.sequence.length | number: '2.0'
-        }}</span>
-      </article>
+      <span id="hud-level" class="font-mono text-mono-lg tabular-nums text-neon-cyan">{{
+        game.sequence.length | number: '2.0'
+      }}</span>
+    </article>
 
-      <article
-        class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs"
+    <article
+      class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant px-2 flex flex-col gap-gutter-xs"
+    >
+      <span
+        class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        >Score</span
       >
-        <span
-          class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant"
-          >Score</span
-        >
-        <span
-          id="hud-score"
-          class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface"
-          >{{ game.score | number }}</span
-        >
-      </article>
+      <span
+        id="hud-score"
+        class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface"
+        >{{ game.score | number }}</span
+      >
+    </article>
 
-      <article
-        class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs"
+    <article
+      class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant px-2 flex flex-col gap-gutter-xs"
+    >
+      <span
+        class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        >Personal Best</span
       >
-        <span
-          class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant"
-          >Personal Best</span
-        >
-        <span id="hud-best" class="font-mono text-mono-lg tabular-nums text-neon-emerald">{{
-          game.liveBest | number
-        }}</span>
-      </article>
+      <span id="hud-best" class="font-mono text-mono-lg tabular-nums text-neon-emerald">{{
+        game.liveBest | number
+      }}</span>
+    </article>
+  </section>
+
+  <!-- Feedback Pill (Correct / Incorrect / Ready) -->
+  <div class="flex items-center justify-center gap-5">
+    <div
+      id="feedback-pill"
+      role="status"
+      aria-live="polite"
+      class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container/80 border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change"
+    >
+      <span
+        id="feedback-icon"
+        class="material-symbols-outlined text-title-md text-neon-emerald"
+        aria-hidden="true"
+        >check_circle</span
+      >
+      <span id="feedback-text">{{ game.message }}</span>
     </div>
-
     <!-- Utility Controls: Restart, Pause, Sound -->
-    <div class="md:col-span-4 flex items-center justify-start md:justify-end gap-gutter-sm">
+    <div class="flex items-center gap-2">
       <button
         (click)="game.start()"
         type="button"
@@ -82,24 +96,6 @@
           prefs.options().sound ? 'volume_up' : 'volume_off'
         }}</span>
       </button>
-    </div>
-  </section>
-
-  <!-- Feedback Pill (Correct / Incorrect / Ready) -->
-  <div class="h-9 flex items-center justify-center">
-    <div
-      id="feedback-pill"
-      role="status"
-      aria-live="polite"
-      class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container/80 border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change"
-    >
-      <span
-        id="feedback-icon"
-        class="material-symbols-outlined text-title-md text-neon-emerald"
-        aria-hidden="true"
-        >check_circle</span
-      >
-      <span id="feedback-text">{{ game.message }}</span>
     </div>
   </div>
 

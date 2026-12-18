@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { GameService } from '../core/game.service';
+import { GameService } from '../../core/game.service';
 @Component({
   selector: 'app-navigation',
   templateUrl: './navigation.html',

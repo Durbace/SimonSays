@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { PreferencesService } from '../core/preferences.service';
-import { DifficultyPicker } from '../shared/difficulty-picker';
+import { PreferencesService } from '../../core/preferences.service';
+import { DifficultyPicker } from '../../shared/difficulty-picker/difficulty-picker';
 @Component({
   selector: 'app-settings',
   imports: [DifficultyPicker],

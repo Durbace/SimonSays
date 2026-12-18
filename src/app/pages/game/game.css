@@ -5,6 +5,10 @@
 article {
   padding-block: clamp(5px, 3dvh - 14px, 16px);
 }
+#feedback-pill {
+  width: 16rem;
+  justify-content: center;
+}
 @media (max-width: 980px) {
   article {
     padding-inline: 10px;
