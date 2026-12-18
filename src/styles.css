@@ -1,3 +1,389 @@
-/* You can add global styles to this file, and also import other style files */
-
+﻿@import '@fontsource-variable/sora';
+@import '@fontsource-variable/fira-code';
+@import '@fontsource/ubuntu/latin-400.css';
+@import '@fontsource/ubuntu/latin-500.css';
+@import '@fontsource/ubuntu/latin-700.css';
+@import 'material-symbols/outlined.css' layer(base);
 @import 'tailwindcss';
+@custom-variant dark (&:where(.dark,.dark *));
+@theme {
+  --color-neon-cyan: #00f0ff;
+  --color-neon-pink: #ff2e93;
+  --color-neon-yellow: #ffd600;
+  --color-neon-emerald: #00e676;
+  --color-neon-cyan-dim: #004f54;
+  --color-neon-pink-dim: #640034;
+  --color-neon-yellow-dim: #544600;
+  --color-neon-emerald-dim: #003918;
+  --color-light-primary: #006970;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #00f0ff;
+  --color-light-on-primary-container: #00363a;
+  --color-light-secondary: #b40063;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #ffd9e3;
+  --color-light-on-secondary-container: #640034;
+  --color-light-tertiary: #705d00;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #ffe170;
+  --color-light-on-tertiary-container: #3a3000;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-surface: #faf8ff;
+  --color-light-surface-container-low: #f2f3ff;
+  --color-light-surface-container: #eaedff;
+  --color-light-surface-container-high: #e5e7f9;
+  --color-light-surface-container-highest: #dfe2f3;
+  --color-light-on-surface: #171b28;
+  --color-light-on-surface-variant: #3b494b;
+  --color-light-outline: #6a7a7b;
+  --color-light-outline-variant: #b9cacb;
+  --color-dark-primary: #00dbe9;
+  --color-dark-on-primary: #002022;
+  --color-dark-primary-container: #004f54;
+  --color-dark-on-primary-container: #7df4ff;
+  --color-dark-secondary: #ff83b1;
+  --color-dark-on-secondary: #3e001e;
+  --color-dark-secondary-container: #640034;
+  --color-dark-on-secondary-container: #ffd9e3;
+  --color-dark-tertiary: #e9c400;
+  --color-dark-on-tertiary: #221b00;
+  --color-dark-tertiary-container: #544600;
+  --color-dark-on-tertiary-container: #fff0c4;
+  --color-dark-error: #ffb4ab;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000a;
+  --color-dark-on-error-container: #ffdad6;
+  --color-dark-surface: #0a0e1a;
+  --color-dark-surface-container-low: #111626;
+  --color-dark-surface-container: #171b28;
+  --color-dark-surface-container-high: #1f2436;
+  --color-dark-surface-container-highest: #2a3045;
+  --color-dark-on-surface: #eef0ff;
+  --color-dark-on-surface-variant: #b9cacb;
+  --color-dark-outline: #849495;
+  --color-dark-outline-variant: #2c303d;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+  --font-display: 'Sora Variable', sans-serif;
+  --font-headline: 'Sora Variable', sans-serif;
+  --font-title: 'Sora Variable', sans-serif;
+  --font-body: 'Ubuntu', sans-serif;
+  --font-label: 'Ubuntu', sans-serif;
+  --font-mono: 'Fira Code Variable', monospace;
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 600;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0.1px;
+  --text-title-md--font-weight: 700;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0.1px;
+  --text-body-md--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.2px;
+  --text-label-lg--font-weight: 500;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 500;
+  --text-mono-lg: 28px;
+  --text-mono-lg--line-height: 34px;
+  --text-mono-lg--letter-spacing: -0.25px;
+  --text-mono-lg--font-weight: 600;
+  --text-mono-md: 16px;
+  --text-mono-md--line-height: 22px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 500;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0.2px;
+  --text-mono-sm--font-weight: 500;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+[hidden] {
+  display: none !important;
+}
+@keyframes padPulse {
+  0%,
+  100% {
+    opacity: 0.42;
+    filter: drop-shadow(0 0 0px transparent);
+  }
+  20%,
+  35% {
+    opacity: 1;
+    filter: drop-shadow(0 0 18px currentColor);
+  }
+}
+.preview-pad-1 {
+  animation: padPulse 4.8s infinite 0s;
+  color: #00f0ff;
+}
+.preview-pad-2 {
+  animation: padPulse 4.8s infinite 1.2s;
+  color: #ff2e93;
+}
+.preview-pad-3 {
+  animation: padPulse 4.8s infinite 2.4s;
+  color: #00e676;
+}
+.preview-pad-4 {
+  animation: padPulse 4.8s infinite 3.6s;
+  color: #ffd600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-pad-1,
+  .preview-pad-2,
+  .preview-pad-3,
+  .preview-pad-4 {
+    animation: none;
+    opacity: 0.85;
+  }
+}
+.simon-pad {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0.52;
+  transition:
+    opacity 120ms cubic-bezier(0.2, 0, 0, 1),
+    filter 120ms cubic-bezier(0.2, 0, 0, 1),
+    transform 120ms cubic-bezier(0.2, 0, 0, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.simon-pad:focus {
+  outline: none;
+}
+.simon-pad:focus-visible {
+  stroke: white;
+  stroke-width: 3px;
+  stroke-dasharray: 6 4;
+}
+#board-frame.playing .simon-pad:not([data-active='true']) {
+  opacity: 0.24;
+  transition: none;
+}
+.simon-pad[data-active='true'] {
+  transition: none;
+  stroke: white;
+  stroke-width: 4px;
+  opacity: 1;
+  transform: scale(1.025);
+}
+.simon-pad-cyan[data-active='true'] {
+  filter: drop-shadow(0 0 24px #00f0ff);
+}
+.simon-pad-pink[data-active='true'] {
+  filter: drop-shadow(0 0 24px #ff2e93);
+}
+.simon-pad-yellow[data-active='true'] {
+  filter: drop-shadow(0 0 24px #ffd600);
+}
+.simon-pad-emerald[data-active='true'] {
+  filter: drop-shadow(0 0 24px #00e676);
+}
+
+.arcade {
+  background:
+    radial-gradient(ellipse at top, #00f0ff14, transparent 55%),
+    radial-gradient(ellipse at bottom right, #ff2e9312, transparent 50%);
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:hover {
+  filter: brightness(1.13);
+}
+button[aria-current],
+button.rounded-full.px-4[aria-pressed='true'] {
+  background: #006970;
+  color: white;
+}
+.dark button[aria-current],
+.dark button.rounded-full.px-4[aria-pressed='true'] {
+  background: #00dbe9;
+  color: #002022;
+}
+.setting-switch[aria-checked='false'] {
+  background: #748193;
+}
+.setting-switch[aria-checked='false'] span {
+  translate: 0;
+}
+.still .simon-pad,
+.still [class*='preview-pad'] {
+  animation: none;
+  transition: none;
+  filter: none;
+  transform: none;
+}
+#board-frame > div {
+  width: min(440px, 77vw, 50dvh);
+  height: auto;
+  aspect-ratio: 1;
+}
+@media (max-height: 800px) {
+  .arcade main.game-stage {
+    gap: 10px;
+    padding-block: 10px;
+  }
+  .game-stage article {
+    padding-block: 6px;
+  }
+  #board-frame {
+    padding: 10px;
+  }
+  #board-frame > div {
+    width: min(80vw, 50dvh, max(220px, 100dvh - 320px));
+  }
+}
+#center-status-btn {
+  width: 43%;
+  height: 43%;
+}
+#center-status-label {
+  font-size: clamp(12px, 3.8vw, 20px);
+}
+app-root
+  > div:not(.dark)
+  :is(.text-neon-emerald, .text-neon-cyan, .text-neon-yellow, .text-neon-pink):not(.absolute *) {
+  color: #006970;
+}
+@media (max-width: 680px) {
+  .arcade > header > div {
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 6px;
+  }
+  nav .material-symbols-outlined {
+    display: none;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  .arcade main {
+    padding: 18px 12px;
+    gap: 16px;
+  }
+  .grid-cols-3 {
+    gap: 6px;
+  }
+  .grid-cols-3 article {
+    padding: 8px;
+  }
+  .grid-cols-3 .text-mono-lg {
+    font-size: clamp(14px, 4vw, 20px);
+  }
+  .w-72.h-72 {
+    width: min(72vw, 288px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  #board-frame {
+    padding: 12px;
+  }
+}
+
+.arcade main.settings {
+  --space: clamp(8px, 5dvh - 23px, 24px);
+  gap: var(--space);
+  padding-block: var(--space);
+}
+.settings section.rounded-xl {
+  padding: var(--space);
+  gap: calc(var(--space) * 0.6);
+}
+.settings label + label {
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  padding-top: calc(var(--space) * 0.6);
+}
+.settings section:last-child > div:last-child {
+  gap: 6px;
+}
+@media (max-width: 720px) {
+  .arcade main.settings {
+    --space: clamp(8px, 4dvh - 22px, 20px);
+  }
+  .settings p {
+    display: none;
+  }
+}
+@media (max-height: 640px), (max-width: 720px) and (max-height: 749px) {
+  .settings p {
+    display: none;
+  }
+  .settings h2 {
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .settings label {
+    min-height: 44px;
+  }
+  .settings [id^='desc-'] {
+    display: none;
+  }
+}
+@media (max-height: 480px) and (min-width: 600px) {
+  .arcade main.settings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .settings section:first-child {
+    display: none;
+  }
+  .settings section:nth-child(3) {
+    grid-row: span 2;
+    justify-content: space-evenly;
+  }
+}
