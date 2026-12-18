@@ -1,0 +1,77 @@
+<main class="settings max-w-3xl w-full m-auto px-gutter-lg flex flex-col">
+  <!-- Page Header -->
+  <section class="flex flex-col gap-gutter-xs text-center">
+    <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+      Settings
+    </h1>
+    <p
+      class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+    >
+      Customize audio synthesis, visual motion, default difficulty, and interface theme.
+    </p>
+  </section>
+
+  @for (group of groups; track group.title) {
+    <section
+      class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant flex flex-col"
+    >
+      <div class="flex items-center justify-center gap-gutter-sm text-center">
+        <span
+          class="material-symbols-outlined text-title-lg"
+          [class]="group.color"
+          aria-hidden="true"
+          >{{ group.icon }}</span
+        >
+        <h2 class="font-headline text-title-lg">{{ group.title }}</h2>
+      </div>
+      @for (item of group.items; track item.key) {
+        <label class="flex items-center justify-between gap-4 cursor-pointer">
+          <span class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md">{{ item.label }}</span>
+            <span
+              class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              [id]="'desc-' + item.key"
+              >{{ item.description }}</span
+            >
+          </span>
+          <button
+            [id]="'toggle-' + item.key"
+            (click)="prefs.toggle(item.key)"
+            type="button"
+            role="switch"
+            [attr.aria-label]="item.label"
+            [attr.aria-checked]="prefs.options()[item.key]"
+            [attr.aria-describedby]="'desc-' + item.key"
+            class="setting-switch relative shrink-0 inline-flex items-center w-12 h-7 rounded-full p-1 bg-light-primary dark:bg-dark-primary transition-colors"
+          >
+            <span
+              class="w-5 h-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary translate-x-5 transition-transform"
+            ></span>
+          </button>
+        </label>
+      }
+    </section>
+  }
+  <!-- Default Difficulty Group -->
+  <section
+    class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+  >
+    <div class="flex items-center justify-center gap-gutter-sm text-center">
+      <span class="material-symbols-outlined text-title-lg text-neon-emerald" aria-hidden="true"
+        >bolt</span
+      >
+      <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+        Default Difficulty
+      </h2>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <p
+        class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      >
+        Controls sequence playback speed and score multiplier.
+      </p>
+      <app-difficulty-picker />
+    </div>
+  </section>
+</main>

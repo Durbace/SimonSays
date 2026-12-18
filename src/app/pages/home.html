@@ -1,0 +1,110 @@
+<main
+  class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-6 lg:py-section grid grid-cols-1 md:grid-cols-12 items-center content-center gap-6 lg:gap-section"
+>
+  <section class="md:col-span-6 flex flex-col items-center text-center gap-6 lg:gap-9">
+    <div class="flex flex-col items-center gap-3 lg:gap-4">
+      <h1 class="font-display text-display-lg-mobile lg:text-display-lg">SIMON SAYS</h1>
+      <p
+        class="max-w-sm text-body-lg text-balance text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      >
+        Watch the colors light up, then repeat the sequence. Each level adds one more color.
+      </p>
+    </div>
+    <fieldset class="w-full max-w-sm min-w-0">
+      <legend
+        class="mx-auto mb-3 text-label-sm uppercase tracking-widest text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      >
+        Select Difficulty
+      </legend>
+      <app-difficulty-picker />
+      <div
+        aria-live="polite"
+        class="mt-4 flex justify-center items-center gap-4 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      >
+        <span
+          ><strong class="font-mono text-light-primary dark:text-neon-cyan"
+            >{{ prefs.difficulty().speed }} ms</strong
+          >
+          per step</span
+        >
+        <span
+          aria-hidden="true"
+          class="h-4 w-px bg-light-outline-variant dark:bg-dark-outline"
+        ></span>
+        <span
+          ><strong class="font-mono text-light-primary dark:text-neon-cyan"
+            >{{ prefs.difficulty().factor | number: '1.1-2' }}&times;</strong
+          >
+          score</span
+        >
+      </div>
+    </fieldset>
+  </section>
+  <!-- Right Column: Animated Game Board Preview -->
+  <section class="md:col-span-6 flex items-center justify-center">
+    <div
+      class="relative p-5 lg:p-gutter-xl rounded-full bg-light-surface-container/60 dark:bg-dark-surface-container/50 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant shadow-[0_0_64px_rgba(0,240,255,0.08)]"
+    >
+      <div class="preview relative aspect-square flex items-center justify-center">
+        <svg
+          viewBox="0 0 400 400"
+          class="w-full h-full"
+          aria-label="Animated Simon Says board preview"
+          role="img"
+        >
+          <!-- Top-Left: Cyan -->
+          <path
+            d="M 192 192 L 192 22 A 170 170 0 0 0 22 192 Z"
+            fill="#00F0FF"
+            class="preview-pad-1"
+            style="transform-box: fill-box; transform-origin: center"
+          ></path>
+          <!-- Top-Right: Pink -->
+          <path
+            d="M 208 192 L 378 192 A 170 170 0 0 0 208 22 Z"
+            fill="#FF2E93"
+            class="preview-pad-2"
+            style="transform-box: fill-box; transform-origin: center"
+          ></path>
+          <!-- Bottom-Left: Yellow -->
+          <path
+            d="M 192 208 L 22 208 A 170 170 0 0 0 192 378 Z"
+            fill="#FFD600"
+            class="preview-pad-4"
+            style="transform-box: fill-box; transform-origin: center"
+          ></path>
+          <!-- Bottom-Right: Emerald -->
+          <path
+            d="M 208 208 L 208 378 A 170 170 0 0 0 378 208 Z"
+            fill="#00E676"
+            class="preview-pad-3"
+            style="transform-box: fill-box; transform-origin: center"
+          ></path>
+          <!-- Center Cutout Ring -->
+          <circle
+            cx="200"
+            cy="200"
+            r="82"
+            fill="#0A0E1A"
+            stroke="#2C303D"
+            stroke-width="4"
+          ></circle>
+        </svg>
+
+        <!-- Center Hub Preview -->
+        <button
+          (click)="game.go('Game')"
+          class="absolute w-[38%] aspect-square rounded-full bg-dark-surface-container border-2 border-neon-cyan/60 shadow-[0_0_24px_#00f0ff33] hover:scale-105 active:scale-95 flex flex-col items-center justify-center gap-gutter-xs hover:border-neon-cyan transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan"
+        >
+          <span
+            class="material-symbols-outlined text-headline-lg text-neon-cyan"
+            style="font-variation-settings: &#39;FILL&#39; 1;"
+            aria-hidden="true"
+            >play_arrow</span
+          >
+          <span class="font-headline text-label-lg uppercase text-dark-on-surface">Start</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>

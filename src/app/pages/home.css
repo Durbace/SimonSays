@@ -1,0 +1,50 @@
+@keyframes padPulse {
+  0%,
+  100% {
+    opacity: 0.42;
+    filter: drop-shadow(0 0 0px transparent);
+  }
+  20%,
+  35% {
+    opacity: 1;
+    filter: drop-shadow(0 0 18px currentColor);
+  }
+}
+.preview-pad-1 {
+  animation: padPulse 4.8s infinite 0s;
+  color: #00f0ff;
+}
+.preview-pad-2 {
+  animation: padPulse 4.8s infinite 1.2s;
+  color: #ff2e93;
+}
+.preview-pad-3 {
+  animation: padPulse 4.8s infinite 2.4s;
+  color: #00e676;
+}
+.preview-pad-4 {
+  animation: padPulse 4.8s infinite 3.6s;
+  color: #ffd600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-pad-1,
+  .preview-pad-2,
+  .preview-pad-3,
+  .preview-pad-4 {
+    animation: none;
+    opacity: 0.85;
+  }
+}
+.preview {
+  width: min(36vw, 60dvh, 384px);
+}
+@media (max-height: 560px) {
+  main {
+    padding-block: 12px;
+    gap: 12px;
+  }
+  h1 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}

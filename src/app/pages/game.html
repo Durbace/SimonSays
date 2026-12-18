@@ -1,0 +1,133 @@
+<main
+  class="game-stage flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col items-center justify-between gap-gutter-lg"
+>
+  <!-- Top HUD: Level, Score, Personal Best + Controls -->
+  <section
+    aria-label="Game telemetry and controls"
+    class="w-full grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md"
+  >
+    <!-- Metrics -->
+    <div class="md:col-span-8 grid grid-cols-3 gap-gutter-md">
+      <article
+        class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs"
+      >
+        <span
+          class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >Level</span
+        >
+        <span id="hud-level" class="font-mono text-mono-lg tabular-nums text-neon-cyan">{{
+          game.sequence.length | number: '2.0'
+        }}</span>
+      </article>
+
+      <article
+        class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs"
+      >
+        <span
+          class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >Score</span
+        >
+        <span
+          id="hud-score"
+          class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface"
+          >{{ game.score | number }}</span
+        >
+      </article>
+
+      <article
+        class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs"
+      >
+        <span
+          class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >Personal Best</span
+        >
+        <span id="hud-best" class="font-mono text-mono-lg tabular-nums text-neon-emerald">{{
+          game.liveBest | number
+        }}</span>
+      </article>
+    </div>
+
+    <!-- Utility Controls: Restart, Pause, Sound -->
+    <div class="md:col-span-4 flex items-center justify-start md:justify-end gap-gutter-sm">
+      <button
+        (click)="game.start()"
+        type="button"
+        aria-label="Restart game"
+        title="Restart game"
+        class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan transition-[transform,border-color] duration-state-change ease-state-change"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">refresh</span>
+      </button>
+
+      <button
+        (click)="game.pause()"
+        type="button"
+        [attr.aria-label]="game.paused() ? 'Resume game' : 'Pause game'"
+        class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan transition-[transform,border-color] duration-state-change ease-state-change"
+      >
+        <span id="icon-pause" class="material-symbols-outlined text-title-lg" aria-hidden="true">{{
+          game.paused() ? 'play_arrow' : 'pause'
+        }}</span>
+      </button>
+
+      <button
+        (click)="prefs.toggle('sound')"
+        [attr.aria-pressed]="prefs.options().sound"
+        type="button"
+        aria-label="Toggle sound"
+        title="Toggle sound"
+        class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan transition-[transform,border-color] duration-state-change ease-state-change"
+      >
+        <span id="icon-sound" class="material-symbols-outlined text-title-lg" aria-hidden="true">{{
+          prefs.options().sound ? 'volume_up' : 'volume_off'
+        }}</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Feedback Pill (Correct / Incorrect / Ready) -->
+  <div class="h-9 flex items-center justify-center">
+    <div
+      id="feedback-pill"
+      role="status"
+      aria-live="polite"
+      class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container/80 border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change"
+    >
+      <span
+        id="feedback-icon"
+        class="material-symbols-outlined text-title-md text-neon-emerald"
+        aria-hidden="true"
+        >check_circle</span
+      >
+      <span id="feedback-text">{{ game.message }}</span>
+    </div>
+  </div>
+
+  <app-game-board />
+
+  <!-- Sequence progress -->
+  <section
+    aria-label="Sequence progress"
+    class="w-full max-w-md flex flex-col items-center gap-gutter-sm"
+  >
+    <div class="w-full flex items-center justify-between">
+      <span
+        class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        >Sequence Progress</span
+      >
+      <span
+        id="progress-label"
+        class="font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface"
+        >{{ game.index() }} / {{ game.sequence.length }}</span
+      >
+    </div>
+    <div class="w-full flex gap-1">
+      @for (pad of game.sequence; track $index) {
+        <span
+          class="flex-1 h-2 rounded-full"
+          [class]="$index < game.index() ? 'bg-neon-cyan' : 'bg-slate-500/40'"
+        ></span>
+      }
+    </div>
+  </section>
+</main>

@@ -1,0 +1,47 @@
+.simon-pad {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0.52;
+  transition:
+    opacity 120ms cubic-bezier(0.2, 0, 0, 1),
+    filter 120ms cubic-bezier(0.2, 0, 0, 1),
+    transform 120ms cubic-bezier(0.2, 0, 0, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.simon-pad:focus {
+  outline: none;
+}
+.simon-pad:focus-visible {
+  stroke: white;
+  stroke-width: 3px;
+  stroke-dasharray: 6 4;
+}
+#board-frame.playing .simon-pad:not([data-active='true']) {
+  opacity: 0.24;
+  transition: none;
+}
+.simon-pad[data-active='true'] {
+  transition: none;
+  stroke: white;
+  stroke-width: 4px;
+  filter: drop-shadow(0 0 24px currentColor);
+  opacity: 1;
+  transform: scale(1.025);
+}
+#center-status-btn {
+  width: 43%;
+  height: 43%;
+}
+
+#board-frame {
+  padding: clamp(10px, 2dvh, 28px);
+}
+#board-frame > div {
+  width: clamp(210px, min(52dvh, 100dvh - 325px), 440px);
+  height: auto;
+  aspect-ratio: 1;
+}
+#center-status-label {
+  font-size: clamp(12px, 2.1dvh, 20px);
+}

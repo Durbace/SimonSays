@@ -1,0 +1,60 @@
+<!-- Circular Interactive Game Board -->
+<section
+  aria-label="Simon Says interactive game board"
+  class="relative flex items-center justify-center"
+>
+  <div
+    id="board-frame"
+    [class.playing]="game.phase() === 'Watch'"
+    class="relative p-gutter-lg sm:p-gutter-xl rounded-full bg-light-surface-container/70 dark:bg-dark-surface-container/65 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant shadow-[0_0_80px_rgba(0,240,255,0.08)] transition-[border-color,box-shadow] duration-state-change"
+  >
+    <div class="relative w-80 h-80 sm:w-[440px] sm:h-[440px] flex items-center justify-center">
+      <svg
+        viewBox="0 0 400 400"
+        class="w-full h-full select-none"
+        role="group"
+        aria-label="Four color pads"
+      >
+        @for (pad of pads; track pad.name; let i = $index) {
+          <path
+            [id]="'pad-' + i"
+            [attr.data-active]="game.active() === i"
+            (click)="game.hit(i)"
+            (keydown.enter)="game.hit(i)"
+            (keydown.space)="$event.preventDefault(); game.hit(i)"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="pad.name + ' pad'"
+            [attr.d]="pad.path"
+            [attr.fill]="pad.color"
+            [style.color]="pad.color"
+            class="simon-pad"
+          ></path>
+        }
+        <circle cx="200" cy="200" r="84" fill="#0A0E1A" stroke="#2C303D" stroke-width="4"></circle>
+      </svg>
+
+      <button
+        id="center-status-btn"
+        (click)="game.pause()"
+        type="button"
+        class="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-dark-surface-container border-2 border-neon-cyan/60 shadow-[0_0_32px_rgba(0,240,255,0.2)] flex flex-col items-center justify-center gap-gutter-xs hover:border-neon-cyan active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan transition-[transform,border-color,box-shadow] duration-state-change"
+      >
+        <span
+          id="center-status-label"
+          class="font-headline text-title-lg uppercase text-dark-on-surface"
+          >{{
+            game.paused()
+              ? 'Resume'
+              : game.phase() === 'Watch' && game.active() >= 0
+                ? pads[game.active()].name
+                : game.phase()
+          }}</span
+        >
+        <span id="center-status-sub" class="font-mono text-mono-sm tabular-nums text-neon-cyan"
+          >{{ game.index() }} / {{ game.sequence.length }}</span
+        >
+      </button>
+    </div>
+  </div>
+</section>

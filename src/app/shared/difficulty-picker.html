@@ -1,0 +1,13 @@
+<div
+  class="grid grid-cols-3 gap-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high p-1"
+>
+  @for (mode of prefs.modes; track mode.name) {
+    <button
+      class="rounded-full px-4 py-2 text-label-lg"
+      [attr.aria-pressed]="mode === prefs.difficulty()"
+      (click)="prefs.select(mode)"
+    >
+      {{ mode.name }}
+    </button>
+  }
+</div>

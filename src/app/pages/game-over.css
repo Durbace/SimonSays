@@ -1,0 +1,12 @@
+@media (max-height: 640px) {
+  article {
+    gap: 12px;
+    padding: 16px;
+  }
+  main {
+    margin: auto;
+  }
+  div.min-h-dvh {
+    padding-block: 10px;
+  }
+}
